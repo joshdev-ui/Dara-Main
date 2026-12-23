@@ -1,0 +1,19 @@
+# DARA Apache security & routing rules
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Block direct HTTP access to internal directories and dotfiles
+    RewriteRule ^(\.git|\.agents|\.vs|\.vscode|db|ai|docs|tools|lib|partials|storage)(/|$) - [F,L,NC]
+    RewriteRule (^|/)\.(?!well-known) - [F,L]
+
+    # Block direct HTTP access to config, docs, and data files
+    RewriteRule ^(config(\.example)?\.php|.*\.sql|.*\.md|.*\.txt|.*\.json)$ - [F,L,NC]
+</IfModule>
+
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
